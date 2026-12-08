@@ -2262,6 +2262,7 @@ pub(super) fn build_sidebar_instances(
 #[cfg(any(
     test,
     target_os = "android",
+    target_env = "ohos",
     all(feature = "wasm", target_arch = "wasm32", target_os = "unknown")
 ))]
 const TOUCH_HUD_HOUSING_CAVITY_LEFT_X: f32 = 14.0;
@@ -2274,12 +2275,14 @@ const TOUCH_HUD_HOUSING_CAVITY_LEFT_X: f32 = 14.0;
 #[cfg(any(
     test,
     target_os = "android",
+    target_env = "ohos",
     all(feature = "wasm", target_arch = "wasm32", target_os = "unknown")
 ))]
 const TOUCH_HUD_MOVIE_CROP_LEFT_PX: f32 = 2.0;
 #[cfg(any(
     test,
     target_os = "android",
+    target_env = "ohos",
     all(feature = "wasm", target_arch = "wasm32", target_os = "unknown")
 ))]
 const TOUCH_HUD_MOVIE_CROP_RIGHT_PX: f32 = 1.0;
@@ -2298,6 +2301,7 @@ const TOUCH_HUD_MOVIE_CROP_RIGHT_PX: f32 = 1.0;
 #[cfg(any(
     test,
     target_os = "android",
+    target_env = "ohos",
     all(feature = "wasm", target_arch = "wasm32", target_os = "unknown")
 ))]
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -2311,6 +2315,7 @@ struct TouchHudRadarAnimPlacement {
 #[cfg(any(
     test,
     target_os = "android",
+    target_env = "ohos",
     all(feature = "wasm", target_arch = "wasm32", target_os = "unknown")
 ))]
 fn touch_hud_radar_anim_placement(
@@ -2378,6 +2383,7 @@ fn build_radar_anim_instance(
 
     #[cfg(any(
         target_os = "android",
+        target_env = "ohos",
         all(feature = "wasm", target_arch = "wasm32", target_os = "unknown")
     ))]
     let (position, size, uv_origin, uv_size) = if crate::app::mobile_hud::active() {
@@ -2405,6 +2411,7 @@ fn build_radar_anim_instance(
     };
     #[cfg(not(any(
         target_os = "android",
+        target_env = "ohos",
         all(feature = "wasm", target_arch = "wasm32", target_os = "unknown")
     )))]
     let (position, size, uv_origin, uv_size) = (radar_origin, radar_size, [0.0, 0.0], [1.0, 1.0]);
