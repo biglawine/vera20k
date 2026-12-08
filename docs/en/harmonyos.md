@@ -71,5 +71,7 @@ and asks for a restart. For a debug build, the files can also be pushed with
 * Built and signed; device runs on a phone (Pura X) and a PC (MateBook Fold)
   are pending.
 * The overlay's chat uses an inline field, not a dialog.
+* No Mods page and no HD map previews yet: both start a copy of the game as
+  a separate program, which a HarmonyOS app cannot.
 * Network: LAN and online play need the INTERNET permission the app declares;
   not yet exercised on a device.

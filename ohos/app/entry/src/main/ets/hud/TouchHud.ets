@@ -156,7 +156,7 @@ struct HudRowView {
       GestureGroup(
         GestureMode.Exclusive,
         LongPressGesture({ duration: 500 }).onAction(() => {
-          if (this.row.hold.length > 0) {
+          if (this.row.enabled && this.row.hold.length > 0) {
             this.onTap(this.row.hold);
           }
         }),
@@ -562,6 +562,9 @@ export struct TouchHud {
     this.lastDrawer = "";
     this.lastDock = "";
     this.lastSafe = "";
+    this.pixelMaps.forEach((map: image.PixelMap | null) => {
+      map?.release();
+    });
     this.pixelMaps.clear();
     this.waiting.clear();
     this.chatOpen = false;

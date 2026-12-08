@@ -162,7 +162,7 @@ pub fn default_settings_dir() -> Result<PathBuf> {
     Ok(PathBuf::from("/saves/profile"))
 }
 
-#[cfg(target_os = "android")]
+#[cfg(any(target_os = "android", target_env = "ohos"))]
 pub fn default_settings_dir() -> Result<PathBuf> {
     // Android has neither HOME nor a writable working directory at start-up;
     // the cdylib hands its `internal_data_path` over before anything reads a
@@ -175,7 +175,8 @@ pub fn default_settings_dir() -> Result<PathBuf> {
 
 #[cfg(not(any(
     all(feature = "wasm", target_arch = "wasm32", target_os = "unknown"),
-    target_os = "android"
+    target_os = "android",
+    target_env = "ohos"
 )))]
 pub fn default_settings_dir() -> Result<PathBuf> {
     if cfg!(target_os = "windows") {
@@ -753,7 +754,7 @@ fn config_candidates(working_dir: &Path, executable: &Path) -> Result<Vec<PathBu
     // may not read: reading a missing config.toml there returns permission
     // denied instead of not found, stopping startup on a fresh install
     // (`load_from`).
-    #[cfg(target_os = "android")]
+    #[cfg(any(target_os = "android", target_env = "ohos"))]
     {
         let _ = executable;
         if let Some(data_dir) = crate::util::platform_dir::get() {
@@ -763,7 +764,7 @@ fn config_candidates(working_dir: &Path, executable: &Path) -> Result<Vec<PathBu
             }
         }
     }
-    #[cfg(not(target_os = "android"))]
+    #[cfg(not(any(target_os = "android", target_env = "ohos")))]
     candidates.push(retail_asset_root_from_executable(executable)?.join(CONFIG_FILE_NAME));
     Ok(candidates)
 }
