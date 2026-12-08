@@ -44,12 +44,14 @@ const FILES_DIR: &str = "/data/storage/el2/base/files";
 
 #[ability]
 fn openharmony_app(app: OpenHarmonyApp) {
-    // winit keeps process-wide state, so a second Ability start in this
-    // process must not build another loop.
+    // winit keeps process-wide state, so a second Ability start in a process
+    // whose game has quit cannot build another loop; returning would leave
+    // the new page black. End the process, as Android does, so the next tap
+    // is a cold start.
     static CLAIMED: std::sync::OnceLock<()> = std::sync::OnceLock::new();
     if CLAIMED.set(()).is_err() {
-        ohos_hilog_binding::hilog_warn!("VERA20k: Ability started again in a live process; ignored");
-        return;
+        ohos_hilog_binding::hilog_warn!("VERA20k: Ability started again in a live process; exiting");
+        std::process::exit(0);
     }
 
     let data_dir = std::path::PathBuf::from(FILES_DIR);

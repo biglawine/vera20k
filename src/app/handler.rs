@@ -2647,7 +2647,7 @@ impl ApplicationHandler for App {
             return;
         }
         if self.state.is_some() {
-            #[cfg(target_os = "android")]
+            #[cfg(any(target_os = "android", target_env = "ohos"))]
             {
                 let state = self.state.as_mut().expect("checked initialized app");
                 if let Err(error) = state.renderer.gpu.restore_surface() {
@@ -2725,14 +2725,17 @@ impl ApplicationHandler for App {
     }
 
     fn suspended(&mut self, _event_loop: &ActiveEventLoop) {
-        #[cfg(target_os = "android")]
+        #[cfg(any(target_os = "android", target_env = "ohos"))]
         {
             // winit requires every native render surface to be dropped before
             // this callback returns. A startup continuation owns its GPU in a
             // closure, so drop it too and restart initialization on resume.
             // https://docs.rs/winit/0.30.13/winit/application/trait.ApplicationHandler.html#method.suspended
-            self.android_pointer = Default::default();
-            let _ = crate::app::input::android_mouse::take();
+            #[cfg(target_os = "android")]
+            {
+                self.android_pointer = Default::default();
+                let _ = crate::app::input::android_mouse::take();
+            }
             self.pending_initialization = None;
             if let Some(state) = self.state.as_mut() {
                 state.renderer.gpu.suspend_surface();
@@ -2745,7 +2748,9 @@ impl ApplicationHandler for App {
     fn window_event(&mut self, event_loop: &ActiveEventLoop, _id: WindowId, event: WindowEvent) {
         // Android may deliver a queued redraw after suspension. Keep focus and
         // input-release events flowing, but never render on a destroyed surface.
-        #[cfg(target_os = "android")]
+        // HarmonyOS's backend suspends the same way when the XComponent's
+        // surface goes.
+        #[cfg(any(target_os = "android", target_env = "ohos"))]
         if matches!(event, WindowEvent::RedrawRequested)
             && self
                 .state

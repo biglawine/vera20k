@@ -71,7 +71,7 @@ pub(crate) const HAS_HD_MAP_PREVIEWS: bool = !BROWSER;
 pub(crate) const HAS_CHECK_FOR_UPDATES: bool = !BROWSER;
 /// The column's Mods button, which opens VERA's Mods page
 /// (`ui::mods_shell`). The browser build has no Mods folder.
-pub(crate) const HAS_MODS: bool = !BROWSER;
+pub(crate) const HAS_MODS: bool = !BROWSER && !cfg!(target_env = "ohos");
 /// The Esc menu's Set Window Size button. A browser tab's canvas takes its size
 /// from the page and an Android window fills the screen, so those builds have
 /// none.

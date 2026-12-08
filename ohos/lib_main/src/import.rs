@@ -59,7 +59,12 @@ fn request(kind: u32) -> bool {
     true
 }
 
+/// Held while cancel decides and while the import commits to publishing, so a
+/// cancel the card accepted is never followed by a published import.
+static COMMIT: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
 fn cancel() -> bool {
+    let _commit = COMMIT.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
     if !RUNNING.load(Ordering::SeqCst) || PUBLISHED.load(Ordering::SeqCst) {
         return false;
     }
@@ -216,6 +221,7 @@ fn publish_config(files: &Path, game: &Path) -> Result<(), Stop> {
         out.write_all(contents.as_bytes())?;
         out.sync_all()?;
     }
+    let _commit = COMMIT.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
     check_cancelled().inspect_err(|_| {
         let _ = fs::remove_file(&temporary);
     })?;
