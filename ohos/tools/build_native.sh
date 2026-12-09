@@ -11,6 +11,8 @@ profile="${1:-release}"
 export OHOS_NATIVE="$DEVECO_HOME\\sdk\\default\\openharmony\\native"
 export OHOS_NDK_HOME="$DEVECO_HOME\\sdk\\default\\openharmony"
 
+bash "$here/patch_wgpu_hal.sh"
+
 cd "$root/ohos/lib_main"
 # CARGO_TARGET_DIR may point at another checkout's ohos/lib_main/target to
 # reuse its compiled dependencies.
