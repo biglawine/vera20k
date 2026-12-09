@@ -557,8 +557,6 @@ impl GpuContext {
         #[cfg(not(all(feature = "wasm", target_arch = "wasm32", target_os = "unknown")))]
         let refusal = if gl_fallback {
             None
-        } else if let Some(reason) = storage_array_misread(&adapter_info) {
-            Some(reason)
         } else {
             storage_array_refusal(&device).await
         };
@@ -1259,16 +1257,6 @@ async fn request_device(
         })
         .await
         .context("Failed to create wgpu device")
-}
-
-/// Drivers that build the storage-array shaders but read the arrays wrong,
-/// which the compile probe below cannot see. Huawei's Maleoon (Pura X,
-/// HarmonyOS) draws the main menu as scattered gray dots through the
-/// storage-buffer codebook; the fallback renderers draw it right.
-#[cfg(not(all(feature = "wasm", target_arch = "wasm32", target_os = "unknown")))]
-fn storage_array_misread(info: &wgpu::AdapterInfo) -> Option<String> {
-    (info.backend == wgpu::Backend::Vulkan && info.name.starts_with("Maleoon"))
-        .then(|| "the Maleoon driver misreads storage arrays".to_owned())
 }
 
 /// What the shader compiler said, if it refused a pipeline that reads
