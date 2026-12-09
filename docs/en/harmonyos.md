@@ -57,19 +57,28 @@ paths in `OHOS_SIGN_KEYSTORE`, `OHOS_SIGN_PASSWORD` (a file), `OHOS_SIGN_ALIAS`,
 `OHOS_SIGN_CERT` and `OHOS_SIGN_PROFILE`, and never copies or prints them. A
 debug profile installs only on the devices it lists: `hdc install -r <signed hap>`.
 
+`build_native.sh` first runs `patch_wgpu_hal.sh`, which downloads the
+wgpu-hal crate from crates.io, checks its hash, applies `ohos/patches/` and
+puts it in `ohos/lib_main/patched/`. The patch stops wgpu from handing an
+empty binding-flags list to `vkCreateDescriptorSetLayout`: the Huawei Maleoon
+GPU driver crashes on it when the game creates its device.
+
 ## Game files
 
 No game data ships with the app. On first start the startup card offers
 **Import game files**: pick the Red Alert 2 / Yuri's Revenge folder, or one ZIP
 of it, in the system picker, and the game copies it into its own files folder
-and asks for a restart. For a debug build, the files can also be pushed with
-`hdc file send` into the app's files folder with a `config.toml` naming them
-(`[paths] ra2_dir = "..."`).
+and asks for a restart. For a debug build, the files can also be pushed
+while the app is running, with
+`hdc file send -b <bundle> <file> data/storage/el2/base/files/<path>`, along
+with a `config.toml` naming them (`[paths] ra2_dir = "..."`).
 
 ## Status and open items
 
-* Built and signed; device runs on a phone (Pura X) and a PC (MateBook Fold)
-  are pending.
+* On a phone (Pura X): the game starts, loads the game files and plays
+  sound, and the startup card draws correctly. The main menu then draws as
+  scattered gray dots on the Maleoon GPU; the cause is not found yet.
+* Not yet run on a tablet or a PC (MateBook Fold).
 * The overlay's chat uses an inline field, not a dialog.
 * No Mods page and no HD map previews yet: both start a copy of the game as
   a separate program, which a HarmonyOS app cannot.
