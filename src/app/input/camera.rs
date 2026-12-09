@@ -174,7 +174,7 @@ pub(crate) fn restore_tactical_view(
 /// by Android's touch HUD pinch ([`pinch_zoom`]), which zooms whether or not
 /// that is on.
 pub(crate) fn player_zooms(settings: &RetailOptionsProfile) -> bool {
-    #[cfg(target_os = "android")]
+    #[cfg(any(target_os = "android", target_env = "ohos"))]
     if crate::touch_hud::active() {
         return true;
     }

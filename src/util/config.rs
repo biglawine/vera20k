@@ -369,7 +369,7 @@ impl GameConfig {
             // denied"). Without an imported game, name a folder in the app's
             // own data folder, outside the settings, so the card says the game
             // files are missing. An import writes config.toml.
-            #[cfg(target_os = "android")]
+            #[cfg(any(target_os = "android", target_env = "ohos"))]
             let root = {
                 let root = android_unconfigured_asset_root()?;
                 log::info!(
@@ -379,7 +379,7 @@ impl GameConfig {
                 );
                 root
             };
-            #[cfg(not(target_os = "android"))]
+            #[cfg(not(any(target_os = "android", target_env = "ohos")))]
             let root = {
                 let root = retail_asset_root_from_executable(executable)?;
                 log::info!(
@@ -778,7 +778,7 @@ pub fn android_unconfigured_asset_root() -> Result<PathBuf> {
 }
 
 /// Return the directory that retail `WinMain` makes its file-search root.
-#[cfg(any(not(target_os = "android"), test))]
+#[cfg(any(not(any(target_os = "android", target_env = "ohos")), test))]
 fn retail_asset_root_from_executable(executable: &Path) -> Result<PathBuf> {
     executable
         .parent()

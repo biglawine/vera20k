@@ -228,7 +228,7 @@ fn game_installation_label(game_files: Option<&std::path::Path>) -> String {
     game_files.map_or_else(
         || crate::i18n::tr("VERA:NoGameInstallation"),
         |path| {
-            if cfg!(target_os = "android")
+            if cfg!(any(target_os = "android", target_env = "ohos"))
                 && crate::util::config::android_unconfigured_asset_root()
                     .ok()
                     .as_deref()
