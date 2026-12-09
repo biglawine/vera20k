@@ -75,9 +75,10 @@ with a `config.toml` naming them (`[paths] ra2_dir = "..."`).
 
 ## Status and open items
 
-* On a phone (Pura X): the game starts, loads the game files and plays
-  sound, and the startup card draws correctly. The main menu then draws as
-  scattered gray dots on the Maleoon GPU; the cause is not found yet.
+* Runs on a phone (Pura X): menus, a skirmish with the touch controls, and
+  leaving and returning to the app. Its Maleoon GPU reads storage arrays
+  wrong (the main menu drew as scattered gray dots), so on Maleoon the game
+  draws with the storage-free renderers it uses in OpenGL compatibility mode.
 * Not yet run on a tablet or a PC (MateBook Fold).
 * The overlay's chat uses an inline field, not a dialog.
 * No Mods page and no HD map previews yet: both start a copy of the game as
