@@ -76,9 +76,11 @@ with a `config.toml` naming them (`[paths] ra2_dir = "..."`).
 ## Status and open items
 
 * Runs on a phone (Pura X): menus, a skirmish with the touch controls, and
-  leaving and returning to the app. Its Maleoon GPU reads storage arrays
-  wrong (the main menu drew as scattered gray dots), so on Maleoon the game
-  draws with the storage-free renderers it uses in OpenGL compatibility mode.
+  leaving and returning to the app, on the native renderers. Its Maleoon
+  driver loses a unorm-to-sRGB texture copy once the source is drawn again
+  (the main menu drew as scattered gray dots), so the shell presentation
+  keeps its quantized frame in the window's own format and copies sRGB to
+  sRGB (`render::shell_surface_present`).
 * Not yet run on a tablet or a PC (MateBook Fold).
 * The overlay's chat uses an inline field, not a dialog.
 * No Mods page and no HD map previews yet: both start a copy of the game as
