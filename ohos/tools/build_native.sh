@@ -10,6 +10,9 @@ profile="${1:-release}"
 : "${DEVECO_HOME:=C:\\Program Files\\Huawei\\DevEco Studio}"
 export OHOS_NATIVE="$DEVECO_HOME\\sdk\\default\\openharmony\\native"
 export OHOS_NDK_HOME="$DEVECO_HOME\\sdk\\default\\openharmony"
+# The archiver itself, not its .cmd wrapper: cmd.exe cuts a command line at
+# 8191 characters, shorter than libwebp-sys's archive of 100-odd objects.
+export AR_aarch64_unknown_linux_ohos="$OHOS_NATIVE\\llvm\\bin\\llvm-ar.exe"
 
 bash "$here/patch_wgpu_hal.sh"
 

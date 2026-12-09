@@ -73,10 +73,22 @@ while the app is running, with
 `hdc file send -b <bundle> <file> data/storage/el2/base/files/<path>`, along
 with a `config.toml` naming them (`[paths] ra2_dir = "..."`).
 
+A mod, such as an HD art mod with its `hd_art/pack` and `widescreen`
+folders, goes in `files/Mods/<folder>`. With no Mods page, `config.toml`
+names it (`[paths] mod = "<folder>"`), and `VERA.INI` turns on what it
+carries (`[VERA] HdArt=yes`, `SmoothSidebar=yes`, `WideMainMenu=yes`).
+
+HarmonyOS ends an app whose UI thread does not answer for 6 seconds
+(`THREAD_BLOCK_6S`), and the game runs on that thread. A match start decodes
+a map's pictures in the browser build's bounded batches, each on its own
+thread between frames, instead of all at once: on the Pura X the HD mod's
+105 picture files took 5.6 seconds in one go.
+
 ## Status and open items
 
 * Runs on a phone (Pura X): menus, a skirmish with the touch controls, and
-  leaving and returning to the app, on the native renderers. Its Maleoon
+  leaving and returning to the app, on the native renderers, with an HD art
+  mod's pack, smooth sidebar and wide menu pictures. Its Maleoon
   driver loses a unorm-to-sRGB texture copy once the source is drawn again
   (the main menu drew as scattered gray dots), so the shell presentation
   keeps its quantized frame in the window's own format and copies sRGB to
